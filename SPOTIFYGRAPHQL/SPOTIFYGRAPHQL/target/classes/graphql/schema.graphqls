@@ -1,0 +1,81 @@
+type User {
+    id: ID!
+    nome: String!
+    email: String!
+    idade: Int
+    playlists: [Playlist]
+}
+
+type Song {
+    id: ID!
+    nome: String!
+    artista: String!
+    album: String
+    ano: Int
+    playlists: [Playlist]
+}
+
+type Playlist {
+    id: ID!
+    nome: String!
+    user: User!
+    songs: [Song]
+}
+
+# ============================
+#           QUERIES
+# ============================
+
+type Query {
+
+    # USERS
+    users: [User]
+    userById(id: ID!): User
+    searchUsers(nome: String!): [User]
+    usersByAgeRange(min: Int!, max: Int!): [User]
+
+    # SONGS
+    songs: [Song]
+    songById(id: ID!): Song
+    searchSongs(nome: String!): [Song]
+    playlistsBySong(songId: ID!): [Playlist]
+
+    # PLAYLISTS
+    playlists: [Playlist]
+    playlistById(id: ID!): Playlist
+    playlistsByUser(userId: ID!): [Playlist]
+    songsByPlaylist(playlistId: ID!): [Song]
+}
+
+# ============================
+#          MUTATIONS
+# ============================
+
+type Mutation {
+
+    # USERS
+    createUser(
+        nome: String!,
+        email: String!,
+        idade: Int
+    ): User
+
+    # SONGS
+    createSong(
+        nome: String!,
+        artista: String!,
+        album: String,
+        ano: Int
+    ): Song
+
+    # PLAYLISTS
+    createPlaylist(
+        nome: String!,
+        userId: ID!
+    ): Playlist
+
+    addSongToPlaylist(
+        playlistId: ID!,
+        songId: ID!
+    ): Playlist
+}
