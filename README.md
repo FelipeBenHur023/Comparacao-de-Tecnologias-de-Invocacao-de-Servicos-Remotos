@@ -139,6 +139,7 @@ curl -X GET http://localhost:8080/api/playlists/1/songs
 # 5. Listar playlists que contêm uma música específica
 curl -X GET http://localhost:8080/api/playlists/song/1
 
+<img width="1600" height="1000" alt="comparacao_rest_graphql" src="https://github.com/user-attachments/assets/8e9acfff-3edc-48d2-b9e1-eb53488bcb9d" />
 
 
 ## 🐳 Configuração do Banco de Dados
