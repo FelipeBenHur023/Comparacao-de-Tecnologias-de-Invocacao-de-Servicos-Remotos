@@ -1,153 +1,196 @@
-# Comparacao-de-Tecnologias-de-Invocacao-de-Servicos-Remotos
-# 🎵 Music Streaming API
+# 🎵 Music Streaming API  
+API REST completa para registro de usuários, autenticação JWT, upload de músicas, listagem, busca e **streaming com suporte a Range**, permitindo reprodução em players HTML5.
 
-Uma API RESTful para serviço de streaming de músicas desenvolvida em Spring Boot, implementando usuários, músicas e playlists.
+## 🚀 Tecnologias Utilizadas
+- **Node.js + Express**
+- **SQLite (Better-SQLite3)**
+- **JWT para autenticação**
+- **bcryptjs para hash de senhas**
+- **Multer para upload de arquivos**
+- **Helmet + CORS + Rate Limit**
+- **Streaming com fs.createReadStream()**
 
-## 🚀 Tecnologias
+---
 
-- **Java 17**
-- **Spring Boot 3.2.0**
-- **PostgreSQL** (Docker)
-- **Spring Data JPA**
-- **Maven**
+## 📦 Instalação
 
-## 📋 Pré-requisitos
+### 1. Clonar o repositório
+```bash
+git clone https://github.com/seuusuario/music-streaming.git
+cd music-streaming
+```
 
-- Java 17+
-- Docker
-- Maven
+### 2. Instalar dependências
+```bash
+npm install
+```
 
-# 🎵 Music Streaming API
+### 3. Criar arquivo `.env`
+```ini
+PORT=3000
+JWT_SECRET=minha-chave-secreta
+UPLOAD_DIR=uploads
+```
 
+### 4. Iniciar o servidor
+```bash
+npm run start
+```
 
-Uma API RESTful para serviço de streaming de músicas desenvolvida em Spring Boot.
+Se tudo estiver OK, você verá:
 
-# 🎵 Music Streaming API
+```
+Server listening on port 3000
+```
 
-Uma API RESTful para serviço de streaming de músicas desenvolvida em Spring Boot.
+---
 
-## 🧪 Exemplos de Uso com cURL
+## 🗄️ Banco de dados
 
-### 👥 Usuários
+O projeto utiliza **SQLite** com inicialização automática.
 
-# Listar todos os usuários
-curl -X GET http://localhost:8080/api/users
+### Tabelas criadas:
+- **users** → autenticação  
+- **tracks** → metadados das músicas enviadas  
 
-# Buscar usuário por ID
-curl -X GET http://localhost:8080/api/users/1
+O arquivo fica em `database.sqlite`.
 
-# Criar novo usuário
-curl -X POST http://localhost:8080/api/users \
-  -H "Content-Type: application/json" \
-  -d '{"nome": "João Silva", "idade": 25}'
+---
 
-# Atualizar usuário
-curl -X PUT http://localhost:8080/api/users/1 \
-  -H "Content-Type: application/json" \
-  -d '{"nome": "João Santos", "idade": 26}'
+## 🔐 Autenticação
 
-# Deletar usuário
-curl -X DELETE http://localhost:8080/api/users/1
+A autenticação usa **Bearer Token (JWT)**.
 
-# Buscar usuários por nome
-curl -X GET "http://localhost:8080/api/users/search?nome=João"
+### 📝 Registrar usuário
+```bash
+curl.exe -X POST http://localhost:3000/auth/register `
+  -H "Content-Type: application/json" `
+  -d '{\"username\":\"gabriel\",\"password\":\"123456\"}'
+```
 
-# Buscar usuários por faixa etária
-curl -X GET "http://localhost:8080/api/users/age-range?min=20&max=30"
+### 🔑 Login
+```bash
+curl.exe -X POST http://localhost:3000/auth/login `
+  -H "Content-Type: application/json" `
+  -d '{\"username\":\"gabriel\",\"password\":\"123456\"}'
+```
 
+Retorna:
+```json
+{
+  "user": { "id": 1, "username": "gabriel" },
+  "token": "eyJhbGciOiJIUzI1NiIsInR..."
+}
+```
 
+Guarde o token.
 
+---
 
-# Listar todas as músicas
-curl -X GET http://localhost:8080/api/songs
+## 🎧 Upload de Música
 
-# Buscar música por ID
-curl -X GET http://localhost:8080/api/songs/1
+Necessário enviar **Token JWT** e um arquivo MP3/WAV/OGG.
 
-# Criar nova música
-curl -X POST http://localhost:8080/api/songs \
--H "Content-Type: application/json" \
--d '{"nome": "Bohemian Rhapsody", "artista": "Queen"}'
-
-# Atualizar música
-curl -X PUT http://localhost:8080/api/songs/1 \
--H "Content-Type: application/json" \
--d '{"nome": "Bohemian Rhapsody", "artista": "Queen Band"}'
-
-# Deletar música
-curl -X DELETE http://localhost:8080/api/songs/1
-
-# Buscar músicas por artista
-curl -X GET "http://localhost:8080/api/songs/search?artista=Queen"
-
-# Buscar músicas por nome
-curl -X GET "http://localhost:8080/api/songs/search?nome=Bohemian"
-
-# Buscar playlists que contêm uma música
-curl -X GET http://localhost:8080/api/songs/1/playlists
-
-
-
-
-# Listar todas as playlists
-curl -X GET http://localhost:8080/api/playlists
-
-# Buscar playlist por ID
-curl -X GET http://localhost:8080/api/playlists/1
-
-# Criar nova playlist
-curl -X POST http://localhost:8080/api/playlists \
--H "Content-Type: application/json" \
--d '{"nome": "Rock Classics", "usuario": {"id": 1}}'
-
-# Atualizar playlist
-curl -X PUT http://localhost:8080/api/playlists/1 \
--H "Content-Type: application/json" \
--d '{"nome": "Classic Rock"}'
-
-# Deletar playlist
-curl -X DELETE http://localhost:8080/api/playlists/1
-
-# Playlists de um usuário
-curl -X GET http://localhost:8080/api/playlists/user/1
-
-# Músicas de uma playlist
-curl -X GET http://localhost:8080/api/playlists/1/songs
-
-# Playlists que contêm uma música
-curl -X GET http://localhost:8080/api/playlists/song/1
-
-# Adicionar música à playlist
-curl -X POST http://localhost:8080/api/playlists/1/songs/1
-
-# Remover música da playlist
-curl -X DELETE http://localhost:8080/api/playlists/1/songs/1
-
-
-# 1. Listar dados de todos os usuários
-curl -X GET http://localhost:8080/api/users
-
-# 2. Listar dados de todas as músicas
-curl -X GET http://localhost:8080/api/songs
-
-# 3. Listar playlists de um usuário específico
-curl -X GET http://localhost:8080/api/playlists/user/1
-
-# 4. Listar músicas de uma playlist específica
-curl -X GET http://localhost:8080/api/playlists/1/songs
-
-# 5. Listar playlists que contêm uma música específica
-curl -X GET http://localhost:8080/api/playlists/song/1
-
-
-
-## 🐳 Configuração do Banco de Dados
+### Exemplo (PowerShell)
 
 ```bash
-# Subir PostgreSQL com Docker
-docker run --name spotifyapi \
-  -e POSTGRES_DB=musicdb \
-  -e POSTGRES_USER=root \
-  -e POSTGRES_PASSWORD=postgres \
-  -p 5432:5432 \
-  -d postgres:15
+$token = "COLE_SEU_TOKEN_AQUI"
+
+curl.exe -X POST "http://localhost:3000/tracks" `
+  -H "Authorization: Bearer $token" `
+  -F "file=@C:\caminho\musica.mp3" `
+  -F "title=Minha Música" `
+  -F "artist=Gabriel" `
+  -F "album=Projeto"
+```
+
+Resposta:
+```json
+{
+  "track": {
+    "id": 1,
+    "title": "Minha Música",
+    "artist": "Gabriel",
+    "album": "Projeto",
+    "filename": "1700000000-musica.mp3",
+    "mime": "audio/mpeg",
+    "size": 3200000
+  }
+}
+```
+
+---
+
+## 🔍 Listar / Buscar Músicas
+
+### Listar todas
+```bash
+curl.exe http://localhost:3000/tracks
+```
+
+### Buscar por título ou artista
+```bash
+curl.exe "http://localhost:3000/tracks?q=Gabriel"
+```
+
+---
+
+## 🎶 Streaming de Música (Range)
+
+Endpoint compatível com players HTML5:
+
+```bash
+http://localhost:3000/tracks/:id/stream
+```
+
+Exemplo:
+```bash
+curl.exe http://localhost:3000/tracks/1/stream --output musica.mp3
+```
+
+O streaming aceita:
+```
+Range: bytes=0-1023
+```
+e retorna `206 Partial Content`.
+
+---
+
+## 🗑️ Deletar Música
+
+Apenas o **uploader** pode deletar.
+
+```bash
+curl.exe -X DELETE "http://localhost:3000/tracks/1" `
+  -H "Authorization: Bearer $token"
+```
+
+---
+
+## 🧪 Testar Streaming no Navegador
+
+Abra no browser:
+
+```
+http://localhost:3000/tracks/1/stream
+```
+
+Ou use um player HTML:
+
+```html
+<audio controls src="http://localhost:3000/tracks/1/stream"></audio>
+```
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+music-streaming/
+│ server.js
+│ db.js
+│ package.json
+│ .env
+│ database.sqlite
+└── uploads/
+```
